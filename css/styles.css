@@ -1,0 +1,115 @@
+/* ===== 1. Variables (colores sacados del logo) ===== */
+:root{
+  --azul:#0070C0; --azul-osc:#0B3A63;
+  --verde:#5CB85C; --verde-cl:#7FF271; --verde-txt:#2E8B3E;
+  --gris:#8F9498; --tinta:#14283A; --suave:#F2F7FB; --borde:#DBE6EF;
+  --tit:'Saira','Eurostile','Segoe UI',Arial,sans-serif;
+  --txt:'Source Sans 3','Segoe UI',Arial,sans-serif;
+  --alto-cab:64px;
+}
+
+/* ===== 2. Base ===== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.6 var(--txt);color:var(--tinta);background:#fff}
+a{color:var(--azul)}
+a:focus-visible,button:focus-visible,.carrusel:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+section,#inicio{scroll-margin-top:var(--alto-cab)}
+section{padding:72px 0}
+section.alt{background:var(--suave)}
+h2{font:700 clamp(28px,4vw,40px)/1.1 var(--tit);color:var(--azul-osc);margin:0 0 8px}
+h2::after{content:"";display:block;width:84px;height:5px;margin-top:12px;background:linear-gradient(90deg,var(--azul),var(--verde-cl));border-radius:3px}
+.lead{max-width:38em;margin:18px 0 36px}
+
+/* ===== 3. Botones e iconos ===== */
+.btn{display:inline-block;padding:13px 26px;border-radius:4px;font:600 17px var(--tit);text-decoration:none;background:var(--azul);color:#fff;margin:0 10px 10px 0}
+.btn.v{background:transparent;color:var(--azul-osc);border:2px solid var(--verde)}
+.btn:hover{background:var(--azul-osc);color:#fff}
+.ico{display:inline-grid;place-items:center;width:40px;height:40px;border:2px solid var(--azul);border-radius:50%;background:#fff;color:var(--azul);cursor:pointer;padding:0}
+.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico:hover:not(:disabled){background:var(--azul);color:#fff}
+.ico:disabled{opacity:.35;cursor:default}
+.ico.llamar{display:none}                       /* solo se ve en pantallas táctiles */
+@media(hover:none) and (pointer:coarse){.ico.llamar{display:inline-grid}}
+.ico.wa{border-color:var(--verde);color:var(--verde-txt)}
+.ico.wa:hover{background:var(--verde);color:#fff}
+
+/* ===== 4. Cabecera y menú ===== */
+.cabecera{position:sticky;top:0;z-index:10;background:#fffffff2;backdrop-filter:blur(6px);border-bottom:1px solid #e3ebf2}
+.barra{display:flex;align-items:center;justify-content:space-between;height:var(--alto-cab)}
+.marca{font:700 22px var(--tit);color:var(--azul);letter-spacing:.04em;text-decoration:none}
+.menu{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;background:#fff;border-bottom:1px solid var(--borde);box-shadow:0 10px 18px #0b3a6314}
+.menu.abierto{display:flex}
+.menu a{padding:16px 24px;text-decoration:none;color:var(--tinta);font:600 18px var(--tit);border-top:1px solid #eef3f8}
+.menu a:hover{color:var(--azul);background:var(--suave)}
+.hamburguesa{display:grid;gap:5px;width:44px;height:44px;padding:11px 9px;border:0;background:none;cursor:pointer}
+.hamburguesa span{display:block;height:3px;border-radius:2px;background:var(--azul);transition:transform .25s,opacity .2s}
+.hamburguesa[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hamburguesa[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hamburguesa[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(min-width:801px){
+  .hamburguesa{display:none}
+  .menu{position:static;display:flex;flex-direction:row;background:none;border:0;box-shadow:none}
+  .menu a{padding:0 0 0 22px;border:0;font-size:16px;background:none}
+}
+
+/* ===== 5. Portada ===== */
+.hero{position:relative;overflow:hidden;padding:56px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;position:relative;z-index:1}
+h1{font:700 clamp(38px,6vw,68px)/1.02 var(--tit);color:var(--azul);margin:0 0 18px}
+h1 span{display:block;color:var(--verde)}
+.hero p{max-width:30em;font-size:20px;margin:0 0 28px}
+.hero img{width:100%;max-width:440px;height:auto;justify-self:center}
+.bandas{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;z-index:0}
+@media(prefers-reduced-motion:no-preference){
+  .bandas path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:trazo 2.2s .2s ease-out forwards}
+  @keyframes trazo{to{stroke-dashoffset:0}}
+}
+
+/* ===== 6. Servicios ===== */
+.serv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.serv li{padding:16px 18px;border-left:5px solid var(--azul);background:var(--suave);font:600 18px var(--tit);color:var(--azul-osc)}
+.serv li:nth-child(even){border-left-color:var(--verde)}
+
+/* ===== 7. Carrusel de trabajos ===== */
+.cab-carrusel{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.cab-carrusel .lead{margin-bottom:24px}
+.flechas{display:flex;gap:10px;margin-bottom:24px}
+.carrusel{--gap:24px;--por-vista:3;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carrusel::-webkit-scrollbar{display:none}
+.proy{flex:0 0 calc((100% - var(--gap)*(var(--por-vista) - 1))/var(--por-vista));scroll-snap-align:start;background:#fff;border:1px solid var(--borde);border-radius:6px;overflow:hidden}
+.proy .foto{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#e8eff5 0 14px,#f2f7fb 14px 28px);display:grid;place-items:center;color:var(--gris);font:600 15px var(--tit)}
+.proy .foto img{width:100%;height:100%;object-fit:cover}
+.proy .t{padding:16px 20px 20px}
+.proy h3{margin:0;font:600 20px/1.25 var(--tit);color:var(--azul-osc)}
+.proy p{margin:6px 0 0;font-size:16px}
+@media(max-width:900px){.carrusel{--por-vista:2}}
+@media(max-width:560px){.carrusel{--gap:16px;--por-vista:1.15}.cab-carrusel .lead{margin-bottom:16px}}
+
+/* ===== 8. Facebook, mapa y contacto ===== */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.marco{border:1px solid var(--borde);border-radius:6px;overflow:hidden;background:#fff}
+.marco iframe{display:block;width:100%;border:0}
+#fb iframe{height:600px}
+#mapa iframe{height:420px}
+dl{margin:0}
+dt{font:600 15px var(--tit);color:var(--verde-txt);margin-top:18px}
+dd{margin:2px 0 0;font-size:19px}
+.fila{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#ok{font-size:15px;color:var(--verde-txt)}
+
+/* ===== 9. Pie ===== */
+.pie{background:var(--azul-osc);color:#cfe0ee;padding:28px 0;font-size:15px}
+.pie a{color:var(--verde-cl)}
+
+/* ===== 10. Móvil ===== */
+@media(max-width:800px){
+  body{font-size:17px}
+  section{padding:52px 0}
+  .hero{padding:32px 0 80px}
+  .hero-grid,.dos{grid-template-columns:1fr}
+  .hero img{max-width:280px;grid-row:1}
+  #fb iframe{height:480px}
+  #mapa iframe{height:320px}
+}
