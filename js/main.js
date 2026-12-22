@@ -139,6 +139,15 @@
   document.getElementById('abrir-politica').addEventListener('click', abrirPolitica);
   document.getElementById('cookies-info').addEventListener('click', abrirPolitica);
 
+  /* ---------- Política de privacidad (ventana) ---------- */
+  const privacidad = document.getElementById('privacidad');
+  document.getElementById('abrir-privacidad').addEventListener('click', () => {
+    if (typeof privacidad.showModal === 'function') privacidad.showModal();
+  });
+  privacidad.addEventListener('click', e => {
+    if (e.target === privacidad || e.target.closest('[data-cerrar]')) privacidad.close();
+  });
+
   /* ---------- Consentimiento de cookies de terceros (Google Maps y Facebook) ---------- */
   const CLAVE = 'intecma-cookies';          // valores guardados: 'si' | 'no'
   const aviso_cookies = document.getElementById('cookies');

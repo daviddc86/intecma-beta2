@@ -14,7 +14,7 @@
    ============================================================ */
 const TRABAJOS = [
   { titulo: "Básculas de pesaje",
-    img: "img/trabajos/basculas-pesaje.png",
+    img: "img/trabajos/basculas-pesaje.jpg",
     descripcion: "Básculas de pesaje fabricadas a medida según las necesidades de cada cliente." },
   { titulo: "Curvas transportadoras en acero carbono",
     img: "img/trabajos/curvas-acero-carbono.jpg",
@@ -29,7 +29,7 @@ const TRABAJOS = [
     img: "img/trabajos/plegado-canaletas.jpg",
     descripcion: "Plegado de canaletas a medida según las necesidades de cada cliente." },
   { titulo: "Compuertas",
-    img: "img/trabajos/compuertas.png",
+    img: "img/trabajos/compuertas.jpg",
     descripcion: "Compuertas fabricadas a medida según las necesidades de cada cliente." },
   { titulo: "Escaleras con barandillas",
     img: "img/trabajos/escaleras-barandillas.jpg",
